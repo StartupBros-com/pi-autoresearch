@@ -34,10 +34,15 @@ jobs:
     # the only commit after 26c7b04: for bot accounts it reads gh's
     # `app/dependabot` and REST's `dependabot[bot]` (likewise the autopilot App)
     # as one identity, so a Dependabot PR is no longer `stale_rejected` on a
-    # login spelling; the checks listed above are unchanged. Nothing bumps this
-    # pin (shared-workflows has no tags, Renovate's github-actions manager is
-    # off), so re-pin by hand after reviewing the diff.
-    uses: StartupBros-com/shared-workflows/.github/workflows/dependency-autopilot.yml@1f4dfb6fe79e84f5e21f512c9811548513959b74 # main 2026-11-08 (#29)
+    # login spelling; the checks listed above are unchanged. Re-pinned
+    # 2026-12-21 to shared-workflows#59, the only change to this workflow since
+    # #29: a PR the autopilot cannot finish is labelled `autopilot:needs-human`
+    # for a person, because the review service behind the old `pro-review` label
+    # is retired; which PRs it hands over and the checks listed above are
+    # unchanged. Nothing bumps this pin (shared-workflows has no tags,
+    # Renovate's github-actions manager is off), so re-pin by hand after
+    # reviewing the diff.
+    uses: StartupBros-com/shared-workflows/.github/workflows/dependency-autopilot.yml@28e477423a8bf18f34a782c9471ee3e5aed1acda # main 2026-12-21 (#59)
     with:
       ci_conclusion: ${{ github.event.workflow_run.conclusion }}
       pr_branch:     ${{ github.event.workflow_run.head_branch }}
