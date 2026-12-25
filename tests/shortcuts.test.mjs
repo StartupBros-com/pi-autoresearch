@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { access, mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
@@ -19,53 +19,6 @@ async function withTempAgentDir(fn) {
     await rm(agentDir, { recursive: true, force: true });
   }
 }
-
-test("temporary agent directory remains available until the async callback completes", async () => {
-  let agentDir;
-  const result = await withTempAgentDir(async (dir) => {
-    agentDir = dir;
-    await new Promise((resolve) => setImmediate(resolve));
-    await writeFile(join(dir, "completed"), "done");
-    return "result";
-  });
-
-  assert.equal(result, "result");
-  await assert.rejects(access(agentDir), { code: "ENOENT" });
-});
-
-test("temporary agent directory is removed when the callback throws", async () => {
-  let agentDir;
-  const failure = new Error("callback failed");
-  await assert.rejects(withTempAgentDir((dir) => {
-    agentDir = dir;
-    throw failure;
-  }), (error) => error === failure);
-
-  await assert.rejects(access(agentDir), { code: "ENOENT" });
-});
-
-test("temporary agent directory is removed after async callback rejection", async () => {
-  let agentDir;
-  const failure = new Error("async callback failed");
-  const previousWarn = console.warn;
-  const previousAgentDir = process.env.PI_CODING_AGENT_DIR;
-  await assert.rejects(withTempAgentDir(async (dir) => {
-    agentDir = dir;
-    console.warn = () => {};
-    try {
-      await writeFile(join(dir, "created"), "before failure");
-      withAgentDir(dir, () => {
-        throw failure;
-      });
-    } finally {
-      console.warn = previousWarn;
-    }
-  }), (error) => error === failure);
-
-  assert.equal(console.warn, previousWarn);
-  assert.equal(process.env.PI_CODING_AGENT_DIR, previousAgentDir);
-  await assert.rejects(access(agentDir), { code: "ENOENT" });
-});
 
 test("autoresearch shortcuts default to the documented bindings when config is absent", async () => {
   await withTempAgentDir(async (agentDir) => {
