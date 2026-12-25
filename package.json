@@ -26,7 +26,7 @@
   "engines": {
     "node": ">=22"
   },
-  "packageManager": "pnpm@10.28.2",
+  "packageManager": "pnpm@10.34.10",
   "pi": {
     "extensions": [
       "./extensions"
@@ -54,9 +54,9 @@
     "typebox": "*"
   },
   "devDependencies": {
-    "@earendil-works/pi-ai": "^0.75.4",
-    "@earendil-works/pi-coding-agent": "^0.79.0",
-    "@earendil-works/pi-tui": "^0.75.4",
-    "typebox": "^1.1.38"
+    "@earendil-works/pi-ai": "^1.11.0",
+    "@earendil-works/pi-coding-agent": "^1.11.0",
+    "@earendil-works/pi-tui": "^1.11.0",
+    "typebox": "^1.4.11"
   }
 }
